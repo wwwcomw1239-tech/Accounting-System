@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<!--
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    نظام المحاسبة المتكامل - اليومية الأمريكية                 ║
+║                    American Journal Accounting System                         ║
+║                                                                              ║
+║  المطور: نظام محاسبي متكامل يعمل بالكامل على جانب العميل                      ║
+║  الإصدار: 2.0.0                                                              ║
+║  الترخيص: ملكية خاصة - جميع الحقوق محفوظة                                    ║
+║                                                                              ║
+║  ⚠️ تحذير: جميع البيانات تُخزن محلياً على جهازك فقط                          ║
+║  لا يتم إرسال أي بيانات مالية إلى خوادم خارجية                               ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+-->
+<html lang="ar" dir="rtl">
+<head>
+    <!-- ════════════════════ إعدادات الصفحة الأساسية ════════════════════ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- ════════════════════ SEO Meta Tags ════════════════════ -->
+    <title>نظام المحاسبة المتكامل | اليومية الأمريكية - برنامج محاسبي مجاني</title>
+    <meta name="description" content="نظام محاسبي متكامل مجاني يعمل بدون إنترنت. يشمل اليومية الأمريكية، ميزان المراجعة، قائمة الدخل، والميزانية العمومية. آمن 100% - بياناتك على جهازك فقط.">
+    <meta name="keywords" content="برنامج محاسبة, نظام محاسبي, اليومية الأمريكية, ميزان المراجعة, قائمة الدخل, الميزانية العمومية, محاسبة مجانية, برنامج محاسبة عربي">
+    <meta name="author" content="Accounting System Developer">
+    <meta name="robots" content="index, follow">
+    
+    <!-- ════════════════════ Open Graph للمشاركة ════════════════════ -->
+    <meta property="og:title" content="نظام المحاسبة المتكامل - اليومية الأمريكية">
+    <meta property="og:description" content="نظام محاسبي متكامل يعمل بدون إنترنت. آمن وسريع ومجاني.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_SA">
+    
+    <!-- ════════════════════ PWA Settings ════════════════════ -->
+    <meta name="theme-color" content="#1e3a5f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- ════════════════════ الأيقونات ════════════════════ -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231e3a5f'/><text x='50' y='65' font-size='50' text-anchor='middle' fill='white'>📊</text></svg>">
+    
+    <!-- ════════════════════ الخطوط الخارجية ════════════════════ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- ════════════════════ المكتبات الخارجية ════════════════════ -->
+    <!-- Tailwind CSS للتصميم السريع -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js للرسوم البيانية -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    
+    <!-- Big.js للدقة الحسابية -->
+    <script src="https://cdn.jsdelivr.net/npm/big.js@6.2.1/big.min.js"></script>
+    
+    <!-- SheetJS لتصدير Excel -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    
+    <!-- jsPDF لتصدير PDF -->
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.1/dist/jspdf.plugin.autotable.min.js"></script>
+    
+    <!-- ════════════════════ ملف التصميم ════════════════════ -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-100 min-h-screen">
+    
+    <!-- ╔══════════════════════════════════════════════════════════════════╗
+         ║                     شاشة التحميل الأولية                         ║
+         ╚══════════════════════════════════════════════════════════════════╝ -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">📊</div>
+            <h1 class="loading-title">نظام المحاسبة المتكامل</h1>
+            <p class="loading-subtitle">اليومية الأمريكية</p>
+            <div class="loading-spinner"></div>
+            <p class="loading-status" id="loading-status">جاري تحميل النظام...</p>
+        </div>
+    </div>
+
+    <!-- ╔══════════════════════════════════════════════════════════════════╗
+         ║                     شريط التنبيه للتجربة                         ║
+         ╚══════════════════════════════════════════════════════════════════╝ -->
+    <div id="trial-banner" class="trial-banner hidden">
+        <div class="trial-content">
+            <span class="trial-icon">⏰</span>
+            <span class="trial-text">الفترة التجريبية: <strong id="trial-remaining">72 ساعة</strong> متبقية</span>
+            <button onclick="showLicensePage()" class="trial-btn">تفعيل الآن</button>
+        </div>
+    </div>
+
+    <!-- ╔══════════════════════════════════════════════════════════════════╗
+         ║                        صفحة التفعيل                              ║
+         ╚══════════════════════════════════════════════════════════════════╝ -->
+    <div id="license-page" class="license-overlay hidden">
+        <div class="license-card">
+            <!-- رأس صفحة التفعيل -->
+            <div class="license-header">
+                <div class="license-icon">🔐</div>
+                <h2>تفعيل النظام</h2>
+                <p id="license-status-msg">أدخل مفتاح التفعيل للاستمرار</p>
+            </div>
+            
+            <!-- محتوى صفحة التفعيل -->
+            <div class="license-body">
+                <!-- معرف الجهاز -->
+                <div class="form-group">
+                    <label>
+                        <span class="label-icon">💻</span>
+                        معرف الجهاز (HWID)
+                    </label>
+                    <div class="input-with-btn">
+                        <input type="text" id="hwid-display" readonly class="hwid-input">
+                        <button onclick="copyHWID()" class="copy-btn" title="نسخ">📋</button>
+                    </div>
+                    <small>أرسل هذا الكود للمطور للحصول على مفتاح التفعيل</small>
+                </div>
+                
+                <!-- مفتاح التفعيل -->
+                <div class="form-group">
+                    <label>
+                        <span class="label-icon">🔑</span>
+                        مفتاح التفعيل
+                    </label>
+                    <input type="text" id="license-key" placeholder="XXXX-XXXX-XXXX-XXXX" 
+                           class="license-input" maxlength="19" oninput="formatLicenseInput(this)">
+                    <p id="license-error" class="error-msg hidden"></p>
+                </div>
+                
+                <!-- أزرار التفعيل -->
+                <button onclick="activateLicense()" class="activate-btn">
+                    ✓ تفعيل النظام
+                </button>
+                
+                <a href="https://t.me/Uskdbvsu" target="_blank" class="telegram-btn">
+                    <span class="tg-icon">✈️</span>
+                    تواصل مع المطور عبر تليجرام
+                </a>
+                
+                <!-- زر العودة (يظهر فقط أثناء الفترة التجريبية) -->
+                <button id="back-to-app" onclick="closeLicensePage()" class="back-btn hidden">
+                    العودة للتطبيق
+                </button>
+            </div>
+            
+            <!-- تذييل صفحة التفعيل -->
+            <div class="license-footer">
+                <p>🔒 بياناتك آمنة - لا يتم إرسال أي معلومات للخارج</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ╔══════════════════════════════════════════════════════════════════╗
+         ║                      لوحة تحكم المطور                            ║
+         ╚══════════════════════════════════════════════════════════════════╝ -->
+    <div id="admin-login" class="admin-overlay hidden">
+        <div class="admin-login-card">
+            <h3>🔐 دخول المطور</h3>
+            <input type="password" id="admin-pass" placeholder="كلمة المرور" 
+                   onkeypress="if(event.key==='Enter')verifyAdmin()">
+            <p id="admin-error" class="error-msg hidden">كلمة المرور غير صحيحة</p>
+            <div class="admin-login-btns">
+                <button onclick="verifyAdmin()" class="btn-primary">دخول</button>
+                <button onclick="closeAdminLogin()" class="btn-secondary">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="admin-panel" class="admin-overlay hidden">
+        <div class="admin-panel-card">
+            <div class="admin-header">
+                <h2>🛡️ لوحة تحكم المطور</h2>
+                <p>مولّد مفاتيح التفعيل</p>
+            </div>
+            <div class="admin-body">
+                <div class="form-group">
+                    <label>أدخل كود الجهاز (HWID)</label>
+                    <input type="text" id="admin-hwid" placeholder="مثال: AC12345678" class="admin-input">
+                </div>
+                <button onclick="generateKeyAdmin()" class="generate-btn">⚡ توليد مفتاح التفعيل</button>
+                <div id="generated-key-section" class="hidden">
+                    <label>مفتاح التفعيل:</label>
+                    <div class="input-with-btn">
+                        <input type="text" id="generated-key" readonly class="key-output">
+                        <button onclick="copyGeneratedKey()" class="copy-btn">📋</button>
+                    </div>
+                </div>
+            </div>
+            <div class="admin-footer">
+                <button onclick="closeAdminPanel()" class="btn-secondary">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ╔══════════════════════════════════════════════════════════════════╗
+         ║                        التطبيق الرئيسي                           ║
+         ╚══════════════════════════════════════════════════════════════════╝ -->
+    <div id="main-app" class="hidden">
+        
+        <!-- ═══════════════════ الشريط العلوي ═══════════════════ -->
+        <header class="main-header">
+            <div class="header-right">
+                <button id="menu-toggle" onclick="toggleSidebar()" class="menu-btn" aria-label="القائمة">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <div class="logo" onclick="handleLogoClick()" title="نظام المحاسبة">
+                    <span class="logo-icon">📊</span>
+                    <div class="logo-text">
+                        <h1>نظام المحاسبة</h1>
+                        <p>اليومية الأمريكية</p>
+                    </div>
+                </div>
+            </div>
+            <div class="header-left">
+                <span id="connection-status" class="status-badge online">
+                    <span class="status-dot"></span>
+                    متصل
+                </span>
+                <span id="license-badge" class="license-badge trial">تجريبي</span>
+                <span id="current-page-name" class="page-name">لوحة التحكم</span>
+            </div>
+        </header>
+
+        <!-- ═══════════════════ القائمة الجانبية ═══════════════════ -->
+        <div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+        
+        <aside id="sidebar" class="sidebar closed">
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <p class="nav-title">الرئيسية</p>
+                    <button onclick="showPage('dashboard')" class="nav-item active" data-page="dashboard">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-text">لوحة التحكم</span>
+                    </button>
+                </div>
+                
+                <div class="nav-section">
+                    <p class="nav-title">المحاسبة</p>
+                    <button onclick="showPage('accounts')" class="nav-item" data-page="accounts">
+                        <span class="nav-icon">📂</span>
+                        <span class="nav-text">شجرة الحسابات</span>
+                    </button>
+                    <button onclick="showPage('journal')" class="nav-item" data-page="journal">
+                        <span class="nav-icon">📝</span>
+                        <span class="nav-text">دفتر اليومية</span>
+                    </button>
+                    <button onclick="showPage('ledger')" class="nav-item" data-page="ledger">
+                        <span class="nav-icon">📒</span>
+                        <span class="nav-text">دفتر الأستاذ</span>
+                    </button>
+                </div>
+                
+                <div class="nav-section">
+                    <p class="nav-title">التقارير</p>
+                    <button onclick="showPage('trial-balance')" class="nav-item" data-page="trial-balance">
+                        <span class="nav-icon">⚖️</span>
+                        <span class="nav-text">ميزان المراجعة</span>
+                    </button>
+                    <button onclick="showPage('income')" class="nav-item" data-page="income">
+                        <span class="nav-icon">📈</span>
+                        <span class="nav-text">قائمة الدخل</span>
+                    </button>
+                    <button onclick="showPage('balance-sheet')" class="nav-item" data-page="balance-sheet">
+                        <span class="nav-icon">🏦</span>
+                        <span class="nav-text">الميزانية العمومية</span>
+                    </button>
+                </div>
+                
+                <div class="nav-section">
+                    <p class="nav-title">الإعدادات</p>
+                    <button onclick="showBackupModal()" class="nav-item">
+                        <span class="nav-icon">💾</span>
+                        <span class="nav-text">النسخ الاحتياطي</span>
+                    </button>
+                    <button onclick="exportAllToExcel()" class="nav-item">
+                        <span class="nav-icon">📤</span>
+                        <span class="nav-text">تصدير Excel</span>
+                    </button>
+                    <button onclick="confirmReset()" class="nav-item danger">
+                        <span class="nav-icon">🗑️</span>
+                        <span class="nav-text">حذف البيانات</span>
+                    </button>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <p>الإصدار 2.0.0</p>
+                <p>© 2024 جميع الحقوق محفوظة</p>
+            </div>
+        </aside>
+
+        <!-- ═══════════════════ المحتوى الرئيسي ═══════════════════ -->
+        <main id="main-content" class="main-content">
+            
+            <!-- ═══════════════════ صفحة لوحة التحكم ═══════════════════ -->
+            <section id="page-dashboard" class="page active">
+                <div class="page-header">
+                    <h2>📊 لوحة التحكم</h2>
+                    <p>نظرة عامة على الوضع المالي</p>
+                </div>
+                
+                <!-- بطاقات الإحصائيات -->
+                <div class="stats-grid">
+                    <div class="stat-card assets">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <p class="stat-label">إجمالي الأصول</p>
+                            <p class="stat-value" id="stat-assets">0.00</p>
+                        </div>
+                    </div>
+                    <div class="stat-card liabilities">
+                        <div class="stat-icon">📋</div>
+                        <div class="stat-info">
+                            <p class="stat-label">إجمالي الخصوم</p>
+                            <p class="stat-value" id="stat-liabilities">0.00</p>
+                        </div>
+                    </div>
+                    <div class="stat-card equity">
+                        <div class="stat-icon">🏛️</div>
+                        <div class="stat-info">
+                            <p class="stat-label">حقوق الملكية</p>
+                            <p class="stat-value" id="stat-equity">0.00</p>
+                        </div>
+                    </div>
+                    <div class="stat-card profit">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-info">
+                            <p class="stat-label">صافي الربح</p>
+                            <p class="stat-value" id="stat-profit">0.00</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- الرسوم البيانية -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>توزيع الحسابات</h3>
+                        <canvas id="accounts-chart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>الإيرادات vs المصروفات</h3>
+                        <canvas id="revenue-expense-chart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- آخر القيود -->
+                <div class="recent-entries-card">
+                    <h3>📝 آخر القيود المحاسبية</h3>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>التاريخ</th>
+                                    <th>البيان</th>
+                                    <th>مدين</th>
+                                    <th>دائن</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-entries-body">
+                                <tr><td colspan="4" class="empty-msg">لا توجد قيود بعد</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════ صفحة شجرة الحسابات ═══════════════════ -->
+            <section id="page-accounts" class="page">
+                <div class="page-header">
+                    <div>
+                        <h2>📂 شجرة الحسابات</h2>
+                        <p>إدارة وتصنيف الحسابات المحاسبية</p>
+                    </div>
+                    <button onclick="openAccountModal()" class="btn-primary">
+                        <span>➕</span> إضافة حساب
+                    </button>
+                </div>
+                
+                <div class="accounts-grid" id="accounts-container">
+                    <!-- سيتم ملؤها بواسطة JavaScript -->
+                </div>
+            </section>
+
+            <!-- ═══════════════════ صفحة دفتر اليومية ═══════════════════ -->
+            <section id="page-journal" class="page">
+                <div class="page-header">
+                    <div>
+                        <h2>📝 دفتر اليومية الأمريكية</h2>
+                        <p>إدخال القيود المحاسبية اليومية</p>
+                    </div>
+                    <button onclick="openJournalModal()" class="btn-primary">
+                        <span>➕</span> قيد جديد
+                    </button>
+                </div>
+                
+                <div class="table-card">
+                    <div class="table-responsive">
+                        <table class="data-table journal-table">
+                            <thead>
+                                <tr>
+                                    <th>رقم القيد</th>
+                                    <th>التاريخ</th>
+                                    <th>البيان</th>
+                                    <th>الحساب</th>
+                                    <th>مدين</th>
+                                    <th>دائن</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="journal-body">
+                                <tr><td colspan="7" class="empty-msg">لا توجد قيود بعد</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════ صفحة دفتر الأستاذ ═══════════════════ -->
+            <section id="page-ledger" class="page">
+                <div class="page-header">
+                    <h2>📒 دفتر الأستاذ العام</h2>
+                    <p>تفاصيل حركة كل حساب</p>
+                </div>
+                
+                <div class="filter-bar">
+                    <select id="ledger-account-select" onchange="renderLedger()" class="form-select">
+                        <option value="">-- اختر حساباً --</option>
+                    </select>
+                </div>
+                
+                <div class="table-card">
+                    <div id="ledger-header" class="ledger-header hidden">
+                        <h3 id="ledger-account-name"></h3>
+                        <span id="ledger-account-type" class="account-type-badge"></span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>التاريخ</th>
+                                    <th>البيان</th>
+                                    <th>مدين</th>
+                                    <th>دائن</th>
+                                    <th>الرصيد</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ledger-body">
+                                <tr><td colspan="5" class="empty-msg">اختر حساباً لعرض حركاته</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════ صفحة ميزان المراجعة ═══════════════════ -->
+            <section id="page-trial-balance" class="page">
+                <div class="page-header">
+                    <div>
+                        <h2>⚖️ ميزان المراجعة</h2>
+                        <p>التحقق من توازن الحسابات</p>
+                    </div>
+                    <div class="header-actions">
+                        <button onclick="exportTrialBalanceExcel()" class="btn-secondary">📤 Excel</button>
+                        <button onclick="printReport('trial-balance')" class="btn-secondary">🖨️ طباعة</button>
+                    </div>
+                </div>
+                
+                <div class="table-card">
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>رقم الحساب</th>
+                                    <th>اسم الحساب</th>
+                                    <th>مدين</th>
+                                    <th>دائن</th>
+                                </tr>
+                            </thead>
+                            <tbody id="trial-balance-body"></tbody>
+                            <tfoot>
+                                <tr class="totals-row">
+                                    <td colspan="2"><strong>الإجمالي</strong></td>
+                                    <td id="tb-total-debit" class="debit">0.00</td>
+                                    <td id="tb-total-credit" class="credit">0.00</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <div id="balance-status" class="balance-status"></div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════ صفحة قائمة الدخل ═══════════════════ -->
+            <section id="page-income" class="page">
+                <div class="page-header">
+                    <div>
+                        <h2>📈 قائمة الدخل</h2>
+                        <p>الإيرادات والمصروفات وصافي الربح</p>
+                    </div>
+                    <div class="header-actions">
+                        <button onclick="exportIncomeStatementExcel()" class="btn-secondary">📤 Excel</button>
+                        <button onclick="printReport('income')" class="btn-secondary">🖨️ طباعة</button>
+                    </div>
+                </div>
+                
+                <div class="report-card">
+                    <div class="report-header">
+                        <h3>قائمة الدخل</h3>
+                        <p>للفترة المنتهية في <span id="income-date"></span></p>
+                    </div>
+                    
+                    <div class="report-section revenues">
+                        <h4>الإيرادات</h4>
+                        <div id="income-revenues"></div>
+                        <div class="section-total">
+                            <span>إجمالي الإيرادات</span>
+                            <span id="total-revenues">0.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="report-section expenses">
+                        <h4>المصروفات</h4>
+                        <div id="income-expenses"></div>
+                        <div class="section-total">
+                            <span>إجمالي المصروفات</span>
+                            <span id="total-expenses">0.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="report-result">
+                        <span>صافي الربح / (الخسارة)</span>
+                        <span id="net-profit">0.00</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════════════ صفحة الميزانية العمومية ═══════════════════ -->
+            <section id="page-balance-sheet" class="page">
+                <div class="page-header">
+                    <div>
+                        <h2>🏦 الميزانية العمومية</h2>
+                        <p>المركز المالي للمنشأة</p>
+                    </div>
+                    <div class="header-actions">
+                        <button onclick="exportBalanceSheetExcel()" class="btn-secondary">📤 Excel</button>
+                        <button onclick="printReport('balance-sheet')" class="btn-secondary">🖨️ طباعة</button>
+                    </div>
+                </div>
+                
+                <div class="report-card">
+                    <div class="report-header">
+                        <h3>الميزانية العمومية</h3>
+                        <p>كما في <span id="balance-sheet-date"></span></p>
+                    </div>
+                    
+                    <div class="balance-sheet-grid">
+                        <div class="bs-column">
+                            <div class="report-section assets">
+                                <h4>الأصول</h4>
+                                <div id="bs-assets"></div>
+                                <div class="section-total">
+                                    <span>إجمالي الأصول</span>
+                                    <span id="bs-total-assets">0.00</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bs-column">
+                            <div class="report-section liabilities">
+                                <h4>الخصوم</h4>
+                                <div id="bs-liabilities"></div>
+                                <div class="section-total">
+                                    <span>إجمالي الخصوم</span>
+                                    <span id="bs-total-liabilities">0.00</span>
+                                </div>
+                            </div>
+                            
+                            <div class="report-section equity">
+                                <h4>حقوق الملكية</h4>
+                                <div id="bs-equity"></div>
+                                <div class="section-total">
+                                    <span>إجمالي حقوق الملكية</span>
+                                    <span id="bs-total-equity">0.00</span>
+                                </div>
+                            </div>
+                            
+                            <div class="report-result">
+                                <span>إجمالي الخصوم وحقوق الملكية</span>
+                                <span id="bs-total-le">0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="bs-balance-check" class="balance-status"></div>
+                </div>
+            </section>
+            
+        </main>
+    </div>
+
+    <!-- ╔══════════════════════════════════════════════════════════════════╗
+         ║                         النوافذ المنبثقة                          ║
+         ╚══════════════════════════════════════════════════════════════════╝ -->
+    
+    <!-- نافذة إضافة حساب -->
+    <div id="account-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>➕ إضافة حساب جديد</h3>
+                <button onclick="closeAccountModal()" class="modal-close">&times;</button>
+            </div>
+            <form onsubmit="saveAccount(event)" class="modal-body">
+                <div class="form-group">
+                    <label>رقم الحساب</label>
+                    <input type="text" id="account-code" required placeholder="مثال: 1001">
+                </div>
+                <div class="form-group">
+                    <label>اسم الحساب</label>
+                    <input type="text" id="account-name" required placeholder="مثال: الصندوق">
+                </div>
+                <div class="form-group">
+                    <label>نوع الحساب</label>
+                    <select id="account-type" required>
+                        <option value="assets">أصول</option>
+                        <option value="liabilities">خصوم</option>
+                        <option value="equity">حقوق ملكية</option>
+                        <option value="revenue">إيرادات</option>
+                        <option value="expenses">مصروفات</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn-primary">حفظ</button>
+                    <button type="button" onclick="closeAccountModal()" class="btn-secondary">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة قيد -->
+    <div id="journal-modal" class="modal-overlay hidden">
+        <div class="modal-card large">
+            <div class="modal-header">
+                <h3>➕ إضافة قيد محاسبي</h3>
+                <button onclick="closeJournalModal()" class="modal-close">&times;</button>
+            </div>
+            <form onsubmit="saveJournalEntry(event)" class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>التاريخ</label>
+                        <input type="date" id="entry-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>البيان</label>
+                        <input type="text" id="entry-desc" required placeholder="وصف القيد">
+                    </div>
+                </div>
+                
+                <div class="entry-lines-container">
+                    <div class="entry-lines-header">
+                        <span>سطور القيد</span>
+                        <button type="button" onclick="addEntryLine()" class="btn-small">➕ إضافة سطر</button>
+                    </div>
+                    <div id="entry-lines"></div>
+                </div>
+                
+                <div id="balance-indicator" class="balance-indicator">
+                    أدخل المبالغ للتحقق من التوازن
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="submit" id="save-entry-btn" class="btn-primary" disabled>حفظ القيد</button>
+                    <button type="button" onclick="closeJournalModal()" class="btn-secondary">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة النسخ الاحتياطي -->
+    <div id="backup-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>💾 النسخ الاحتياطي</h3>
+                <button onclick="closeBackupModal()" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body backup-options">
+                <button onclick="exportBackup()" class="backup-btn export">
+                    <span class="backup-icon">📤</span>
+                    <span class="backup-text">
+                        <strong>تصدير البيانات</strong>
+                        <small>حفظ نسخة احتياطية مشفرة</small>
+                    </span>
+                </button>
+                <button onclick="document.getElementById('import-file').click()" class="backup-btn import">
+                    <span class="backup-icon">📥</span>
+                    <span class="backup-text">
+                        <strong>استيراد البيانات</strong>
+                        <small>استعادة من نسخة سابقة</small>
+                    </span>
+                </button>
+                <input type="file" id="import-file" accept=".acbk,.json" onchange="importBackup(event)" hidden>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeBackupModal()" class="btn-secondary">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- رسالة التنبيه (Toast) -->
+    <div id="toast" class="toast hidden">
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- مؤشر عدم الاتصال -->
+    <div id="offline-indicator" class="offline-indicator hidden">
+        <span class="offline-dot"></span>
+        <span>وضع عدم الاتصال</span>
+    </div>
+
+    <!-- ════════════════════ ملف JavaScript ════════════════════ -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "releaseDate": "2024-01-15",
+  "forceUpdate": false,
+  "changelog": [
+    "الإصدار الأول من التطبيق",
+    "نظام محاسبي متكامل",
+    "دعم العمل بدون إنترنت"
+  ],
+  "minVersion": "1.0.0",
+  "updateUrl": "",
+  "message": ""
+}
